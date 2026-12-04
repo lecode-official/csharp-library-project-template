@@ -12,8 +12,8 @@
         "lint": "run-s --continue-on-error lint:dprint lint:markdownlint lint:cspell"
     },
     "devDependencies": {
-        "cspell": "10.5.2",
-        "dprint": "0.65.0",
+        "cspell": "10.6.0",
+        "dprint": "0.66.1",
         "markdownlint-cli2": "0.24.2",
         "markdownlint-rule-relative-links": "5.1.4",
         "npm-run-all2": "9.1.0"
