@@ -179,7 +179,7 @@ jobs:
       # Installs Node.js and the .NET SDK in the versions the generated project pins in its ".nvmrc" and "global.json", which is what its own
       # continuous integration installs, too; the SDK differs between the answer sets
       - name: Set Up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: ${{ env.RENDER_DIRECTORY }}/.nvmrc
 
@@ -384,7 +384,7 @@ jobs:
       # Installs Node.js and the .NET SDK in the versions the updated project pins, as in the render job
       - name: Set Up Node.js
         if: ${{ !cancelled() && steps.update.outcome == 'success' }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: ${{ env.RENDER_DIRECTORY }}/.nvmrc
 
