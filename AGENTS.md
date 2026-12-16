@@ -49,7 +49,7 @@ Start from [docs/project-template/template-structure.md](docs/project-template/t
 - **Installing what working on the template needs** → [docs/development-setup/installing-the-tools.md](docs/development-setup/installing-the-tools.md).
 - **The labels, the repository settings, or the branch protection on GitHub, and the scripts that create them** → [docs/development-setup/setting-up-github.md](docs/development-setup/setting-up-github.md).
 - **Installing Visual Studio Code and its extensions** → [docs/development-setup/setting-up-visual-studio-code.md](docs/development-setup/setting-up-visual-studio-code.md).
-- **Formatting, linting, spell checking, or the editor setup** → [docs/tooling/](docs/tooling/README.md).
+- **Formatting, linting, spell checking, secret scanning, or the editor setup** → [docs/tooling/](docs/tooling/README.md).
 - **The Claude Code hooks, at the root or in the body** → [docs/tooling/claude-code-hooks.md](docs/tooling/claude-code-hooks.md).
 - **The conventions the *generated* project follows** → [template/docs/developer-manual/](template/docs/developer-manual/README.md). Those are the rules for the code the template emits, and they are what a change to `template/` has to keep satisfying.
 

@@ -102,6 +102,13 @@ _message_after_update: |-
   Copier never updates the files a project fills with its own content, such as README.md and the logo. When one of them changed in the
   template, it is listed below, so that it can be updated by hand.
 
+  When updating from a version before v1.3.0:
+
+  - Betterleaks: "npm run lint" now scans for secrets with Betterleaks, which is not an npm package; every developer installs it, with
+    "brew install betterleaks" on macOS, "pip install betterleaks-cli" on Windows, or "pipx install betterleaks-cli" on Linux. If the
+    Linters workflow finds a secret in the history, revoke it, then add its fingerprint to .betterleaksignore.
+  - README.md: the "Developer Setup" and the "Linting" sections now name Betterleaks; copy both from a fresh render.
+
   When updating from a version before v1.2.0:
 
   - .NET SDK: the version is an answer, so an update keeps it; raise it to 10.0.404 or 10.0.115 for the security fixes of .NET 10.0.15,

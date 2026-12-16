@@ -9,7 +9,8 @@
         "lint:dprint": "npx dprint check \"**/*\"",
         "lint:markdownlint": "npx markdownlint-cli2 \"**/*.md\" \"!**/node_modules/**\" \"!template/**\" \"!licenses/**\" \"!**/.venv/**\"",
         "lint:cspell": "npx cspell lint --no-progress \"**/*.md\" \"copier.yml\" \"scripts/**/*.py\" \".github/scripts/**/*.py\"",
-        "lint": "run-s --continue-on-error lint:dprint lint:markdownlint lint:cspell"
+        "lint:betterleaks": "betterleaks fs . --config .betterleaks.toml --ignore-file .betterleaksignore --allow-signature betterleaks:allow --validate=false --analyze=false --redact --no-banner --no-color",
+        "lint": "run-s --continue-on-error lint:dprint lint:markdownlint lint:cspell lint:betterleaks"
     },
     "devDependencies": {
         "cspell": "10.5.2",
