@@ -60,16 +60,17 @@ The [documentation index](docs/README.md) lists every article. It is split into 
   - [Authoring](docs/project-template/authoring.md) — the delimiters, adding a file, and verifying a change.
 - [Development setup](docs/development-setup/README.md) — what to install and set up before working on the template.
 - [Conventions](docs/conventions/README.md) — how the files on both sides of the split are written, styled, named, committed, and released.
-- [Tooling](docs/tooling/README.md) — the formatter, the linters, the editor setup, and the Claude Code hooks used to work on the template.
+- [Tooling](docs/tooling/README.md) — the formatter, the linters, the secret scanner, the editor setup, and the Claude Code hooks used to work on the template.
 
 ## Requirements
 
 - **Copier 9.10.3 or newer**, the floor `copier.yml` declares with `_min_copier_version`. The template's continuous integration renders and updates it with Copier 9.19.1, and with that floor.
 - **The .NET SDK** pinned by the generated project's `global.json`, to build what comes out.
 - **Node.js and Python**, for the generated project's linters and its documentation website respectively.
+- **Betterleaks**, which the generated project's linters run to find secrets, and which is not an npm package.
 - **The GitHub CLI**, optionally, to run the scripts that set up a repository on GitHub.
 
-Working on the template's own files needs only Git and Node.js, for the formatter and the linters that check them. Verifying a change to the template body also needs Copier and everything a render needs. The [development setup](docs/development-setup/README.md) covers installing all of it, setting up the repository on GitHub, and setting up Visual Studio Code.
+Working on the template's own files needs only Git, Node.js, and Betterleaks, for the formatter and the linters that check them. Verifying a change to the template body also needs Copier and everything a render needs. The [development setup](docs/development-setup/README.md) covers installing all of it, setting up the repository on GitHub, and setting up Visual Studio Code.
 
 ## Continuous Integration
 

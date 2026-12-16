@@ -31,6 +31,7 @@ This is the documentation for the template itself: how it is laid out, what it a
    2. [Code Formatting (dprint)](tooling/formatting-dprint.md) — the root's formatter, and formatting the body in a render.
    3. [Markdown Linting (MarkdownLint)](tooling/linting-markdownlint.md) — the two Markdown configurations.
    4. [Spell Checking (CSpell)](tooling/spell-checking-cspell.md) — the two spelling configurations, and which one a word belongs in.
-   5. [Claude Code Hooks](tooling/claude-code-hooks.md) — the root's hooks, and the hooks the body ships.
+   5. [Secret Scanning (Betterleaks)](tooling/secret-scanning-betterleaks.md) — the two secret scanning configurations, and why the root's covers the body.
+   6. [Claude Code Hooks](tooling/claude-code-hooks.md) — the root's hooks, and the hooks the body ships.
 
 Start with [template structure](project-template/template-structure.md) if you have not worked on this repository before. The split between the root and `template/` is the thing that makes everything else make sense.

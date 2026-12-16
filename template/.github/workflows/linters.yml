@@ -1,5 +1,5 @@
-# The formatting check, the Markdown linting, and the spell checking of the project's files (see Continuous Integration); the name is the display name
-# of the workflow, shown in the "Actions" tab of the GitHub repository and in the checks of a commit or pull request
+# The formatting check, the Markdown linting, the spell checking, and the secret scanning of the project's files (see Continuous Integration); the
+# name is the display name of the workflow, shown in the "Actions" tab of the GitHub repository and in the checks of a commit or pull request
 name: Linters
 
 # Defines the events that trigger this workflow; it runs on every pull request, including one from a fork, whose pushes happen in another repository,
@@ -24,6 +24,14 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# The version of Betterleaks, which is not an npm package and is therefore downloaded from its GitHub release, and the SHA-256 checksum of its Linux
+# x64 archive, as the release's checksums file lists it; both are pinned, like every other dependency, and raised by hand, since Dependabot does not
+# see them (see Dependency Management); pinning the checksum means that a release asset that is replaced after the fact fails the installation instead
+# of being run
+env:
+  BETTERLEAKS_VERSION: "2.0.3"
+  BETTERLEAKS_SHA256: 08300905d9c526a19712779ba05084a734ed9fdcc633da72a8ec4a708a6ba2ac
+
 # Defines the jobs that make up the workflow; every linter is a separate step of a single job, so that they all share the same checked-out working
 # tree and the same Node.js installation
 jobs:
@@ -41,9 +49,11 @@ jobs:
     # while a commit SHA cannot; Dependabot keeps the pins up to date (see Continuous Integration)
     steps:
       # Checks out the repository into the runner's working directory, so that the linters have access to the source code and their configuration
-      # files
+      # files; the full history is fetched, because Betterleaks scans every commit, not only the checked-out one
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       # Installs Node.js, which is required to run the linters and the dprint code formatter, all of which are distributed as npm packages; the
       # version is read from ".nvmrc" instead of being duplicated here, so that the continuous integration environment can never drift from the
@@ -58,6 +68,21 @@ jobs:
       - name: Install Linters
         run: npm ci
 
+      # Installs the pinned release of Betterleaks (see Secret Scanning); the archive is downloaded into the runner's temporary directory rather than
+      # the working tree, so that no linter ever sees it, checked against the pinned checksum before anything from it is run, and the directory of the
+      # extracted binary is added to the path of every later step
+      - name: Install Betterleaks
+        run: |
+          archive="betterleaks_${BETTERLEAKS_VERSION}_linux_x64.tar.gz"
+          directory="$RUNNER_TEMP/betterleaks"
+          mkdir -p "$directory"
+          curl --fail --silent --show-error --location --output "$directory/$archive" \
+            "https://github.com/betterleaks/betterleaks/releases/download/v${BETTERLEAKS_VERSION}/${archive}"
+          echo "$BETTERLEAKS_SHA256  $directory/$archive" | sha256sum --check --strict
+          tar --extract --gzip --file "$directory/$archive" --directory "$directory" betterleaks
+          echo "$directory" >> "$GITHUB_PATH"
+          "$directory/betterleaks" --version
+
       # Every check runs through the npm script that developers run locally, so that the continuous integration environment and a developer's machine
       # can never check different things; each step after the first carries "if: ${{ !cancelled() }}", so that the job runs every check instead of
       # stopping at the first failure, and every finding is reported in a single run
@@ -71,6 +96,20 @@ jobs:
       - name: Spell Check (CSpell)
         if: ${{ !cancelled() }}
         run: npm run lint:cspell
+
+      - name: Scan for Secrets (Betterleaks)
+        if: ${{ !cancelled() }}
+        run: npm run lint:betterleaks
+
+      # "npm run lint:betterleaks" only scans the working tree, which is what a developer can still fix before committing; this scans every commit of
+      # the history, so that a secret that was committed and later deleted is found too, since it stays in the history; it passes the same options as
+      # the npm script, among them "--validate=false" and "--analyze=false", so that no secret it finds is ever sent to the service that issued it
+      # (see Secret Scanning)
+      - name: Scan the Git History for Secrets (Betterleaks)
+        if: ${{ !cancelled() }}
+        run: >-
+          betterleaks git . --config .betterleaks.toml --ignore-file .betterleaksignore --allow-signature betterleaks:allow --validate=false
+          --analyze=false --redact --no-banner --no-color
 
       # Reads the newest release from the changelog and wraps it into a tag message, as the "Release" workflow does once the release pull request is
       # merged, so that a changelog the script cannot read, or a bullet it cannot wrap, fails here rather than during the release; as a dry run, it

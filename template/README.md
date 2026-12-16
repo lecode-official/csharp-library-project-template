@@ -45,7 +45,7 @@ See the [User Manual](docs/user-manual/README.md) for how to use it.
 
 ### Developer Setup
 
-Building and working on [[ product_name ]] requires Git, the .NET SDK at the exact version pinned in [`global.json`](global.json), and Node.js with npm, which runs the linters and the code formatter. Building the documentation website locally also needs Python. Visual Studio Code is recommended, and the GitHub CLI is optional. The [development setup](docs/developer-manual/development-setup/README.md) covers installing all of it, setting up the repository on GitHub, and setting up Visual Studio Code.
+Building and working on [[ product_name ]] requires Git, the .NET SDK at the exact version pinned in [`global.json`](global.json), Node.js with npm, which runs the linters and the code formatter, and Betterleaks, which scans for secrets. Building the documentation website locally also needs Python. Visual Studio Code is recommended, and the GitHub CLI is optional. The [development setup](docs/developer-manual/development-setup/README.md) covers installing all of it, setting up the repository on GitHub, and setting up Visual Studio Code.
 
 ### Building
 
@@ -96,6 +96,7 @@ The linter configuration lives at the repository root, where each tool discovers
 
 - **MarkdownLint** ([`.markdownlint.yml`](.markdownlint.yml)) — lints the Markdown files across the repository, including this read me, and checks that their relative links point to files and headings that exist.
 - **CSpell** ([`.cspell.json`](.cspell.json)) — checks the spelling of code, comments, and documentation.
+- **Betterleaks** ([`.betterleaks.toml`](.betterleaks.toml)) — finds secrets, such as API keys and tokens, before they are committed. It is not an npm package, so it is installed separately.
 - **The static code analyzers** ([`.globalconfig`](.globalconfig)) — check the C# code on every build.
 
 ```shell
@@ -106,6 +107,7 @@ npm run lint
 npm run lint:dprint
 npm run lint:markdownlint
 npm run lint:cspell
+npm run lint:betterleaks
 ```
 
 `npm run lint` runs its steps with `run-s --continue-on-error`, so one failing linter does not hide the findings of the others, and the command still fails when any of them does.

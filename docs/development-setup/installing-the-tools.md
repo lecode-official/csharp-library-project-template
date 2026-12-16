@@ -25,6 +25,16 @@ Install scripts are blocked by default, and the one package that needs one is li
 
 The [Claude Code hooks](../tooling/claude-code-hooks.md) that run these tools read the edited file's path with [`jq`](https://jqlang.org/download/), so install it too, through the system's package manager. Without it, the hooks do not fail. They silently do nothing.
 
+## Betterleaks
+
+`npm run lint` also scans for secrets with [Betterleaks](https://github.com/betterleaks/betterleaks), which is a single program rather than an npm package, so `npm ci` does not install it. Install it once, preferably in the version the continuous integration pins in [`.github/actions/install-betterleaks`](../../.github/actions/install-betterleaks/action.yml):
+
+- **macOS:** with [Homebrew](https://brew.sh/), `brew install betterleaks`.
+- **Windows:** with pip, `pip install betterleaks-cli`. The package holds the native program, not a Python implementation, and puts `betterleaks` on the path.
+- **Linux:** with [pipx](https://pipx.pypa.io/), `pipx install betterleaks-cli`. It installs the same package as on Windows, but as an isolated command-line tool, which a distribution that locks down its system Python still allows.
+
+Without it, `npm run lint` fails (see [secret scanning](../tooling/secret-scanning-betterleaks.md)).
+
 ## Copier
 
 Rendering the template needs [Copier](https://copier.readthedocs.io/en/stable/#installation), at least the version `_min_copier_version` in [`copier.yml`](../../copier.yml) names. Install it as an isolated command-line tool rather than into a project's Python environment, for example with `pipx install copier` or `uv tool install copier`. The template's continuous integration renders with the exact version pinned in [`.github/workflows/tests.yml`](../../.github/workflows/tests.yml), so a local render with that version matches it most closely.

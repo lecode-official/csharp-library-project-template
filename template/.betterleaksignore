@@ -1,0 +1,2 @@
+# The secrets Betterleaks no longer reports, one SHA-256 fingerprint of the exact secret per line, as "betterleaks fingerprint" prints it (see
+# docs/developer-manual/tooling/secret-scanning-betterleaks.md); only a secret that was revoked, or a false positive, belongs here

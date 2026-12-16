@@ -28,9 +28,9 @@ concurrency:
 # Defines the jobs that make up the workflow; every action is pinned to the full commit SHA of a release, with the version in a comment, because a tag
 # can be moved to point at different code, while a commit SHA cannot; Dependabot keeps the pins up to date (see .github/dependabot.yml)
 jobs:
-  # Lints the template repository's own files with the root configuration, checks that no "if false" block crept back into the body (see
-  # AGENTS.md), and that the "Release" workflow can read the changelog; runs on the latest Ubuntu image, which is the fastest and cheapest of the
-  # available runners
+  # Lints the template repository's own files with the root configuration, scans its history for secrets, checks that no "if false" block crept
+  # back into the body (see AGENTS.md), and that the "Release" workflow can read the changelog; runs on the latest Ubuntu image, which is the
+  # fastest and cheapest of the available runners
   lint:
     name: Lint Template Repository
     runs-on: ubuntu-latest
@@ -39,9 +39,12 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      # Checks out the repository into the runner's working directory, so that the linters have access to the files and their configuration files
+      # Checks out the repository into the runner's working directory, so that the linters have access to the files and their configuration files;
+      # the full history is fetched, because Betterleaks scans every commit, not only the checked-out one
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       # The root has no ".nvmrc" of its own; the root and the body run the same tool versions (see docs/conventions/dependency-management.md), so the
       # body's Node.js version is the root's as well
@@ -56,10 +59,25 @@ jobs:
       - name: Install Linters
         run: npm ci
 
+      # Installs the pinned release of Betterleaks, which is not an npm package, so that "npm run lint" finds it on the path; the version is pinned in
+      # the local action, which the "Tests" workflow uses as well (see docs/tooling/secret-scanning-betterleaks.md)
+      - name: Install Betterleaks
+        uses: ./.github/actions/install-betterleaks
+
       # Runs every check through the npm script that is run locally, so that the continuous integration and a local run can never check different
       # things; the script runs every check even when an earlier one fails, so that every finding is reported in a single run
       - name: Lint
         run: npm run lint
+
+      # "npm run lint" only scans the working tree for secrets, which is what a developer can still fix before committing; this scans every commit of
+      # the history, so that a secret that was committed and later deleted is found too, since it stays in the history; it passes the same options as
+      # the npm script, among them "--validate=false" and "--analyze=false", so that no secret it finds is ever sent to the service that issued it
+      # (see docs/tooling/secret-scanning-betterleaks.md); runs even when linting failed, for the same reason as the "Lint" step
+      - name: Scan the Git History for Secrets
+        if: ${{ !cancelled() }}
+        run: >-
+          betterleaks git . --config .betterleaks.toml --ignore-file .betterleaksignore --allow-signature betterleaks:allow --validate=false
+          --analyze=false --redact --no-banner --no-color
 
       # Runs even when linting failed, for the same reason
       - name: Check for Conditional Blocks in the Body

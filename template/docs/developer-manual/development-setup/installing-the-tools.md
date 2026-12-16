@@ -2,7 +2,7 @@
 
 This article covers what to install before building, testing, linting, or formatting [[ product_name ]] locally. Installation instructions are kept general here. Each tool links to its official instructions, which cover every operating system and stay up to date.
 
-Not every section is needed for every task: Python is only needed to build the documentation website locally, `jq` only to let the Claude Code hooks run, and the GitHub CLI only to run the scripts that work on GitHub directly.
+Not every section is needed for every task: Python is only needed to build the documentation website locally and to install Betterleaks on Windows and Linux, `jq` only to let the Claude Code hooks run, and the GitHub CLI only to run the scripts that work on GitHub directly.
 
 ## Git
 
@@ -40,6 +40,16 @@ npm run format
 npm run lint
 npm test
 ```
+
+## Betterleaks
+
+`npm run lint` also scans for secrets with [Betterleaks](https://github.com/betterleaks/betterleaks), which is a single program rather than an npm package, so `npm ci` does not install it. Install it once, preferably in the version the [continuous integration](../tooling/continuous-integration.md#linters-workflow) pins:
+
+- **macOS:** with [Homebrew](https://brew.sh/), `brew install betterleaks`.
+- **Windows:** with pip, `pip install betterleaks-cli`. The package holds the native program, not a Python implementation, and puts `betterleaks` on the path.
+- **Linux:** with [pipx](https://pipx.pypa.io/), `pipx install betterleaks-cli`. It installs the same package as on Windows, but as an isolated command-line tool, which a distribution that locks down its system Python still allows.
+
+Without it, `npm run lint` fails (see [secret scanning](../tooling/secret-scanning-betterleaks.md)).
 
 ## .NET SDK
 
@@ -101,3 +111,4 @@ Visual Studio Code is the recommended editor, though not required. [Setting up V
 - [Testing and code coverage](../tooling/testing-and-code-coverage.md) — running the tests once everything is installed.
 - [Documentation website](../tooling/documentation-website.md) — building the site locally.
 - [Claude Code hooks](../tooling/claude-code-hooks.md) — what `jq` is needed for.
+- [Secret scanning (Betterleaks)](../tooling/secret-scanning-betterleaks.md) — what Betterleaks is needed for.

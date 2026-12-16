@@ -10,7 +10,8 @@
         "lint:dprint": "npx dprint check \"**/*\"",
         "lint:markdownlint": "npx markdownlint-cli2 \"**/*.md\" \"!**/node_modules/**\" \"!**/build/**\" \"!**/.venv/**\" \"!**/coverage/**\" \"!**/coverage-report/**\" \"!**/TestResults/**\"",
         "lint:cspell": "npx cspell lint --no-progress \"**/*\"",
-        "lint": "run-s --continue-on-error lint:dprint lint:markdownlint lint:cspell",
+        "lint:betterleaks": "betterleaks fs . --config .betterleaks.toml --ignore-file .betterleaksignore --allow-signature betterleaks:allow --validate=false --analyze=false --redact --no-banner --no-color",
+        "lint": "run-s --continue-on-error lint:dprint lint:markdownlint lint:cspell lint:betterleaks",
         "test": "dotnet test --solution \"source/[[ product_name ]].slnx\"",
         "build": "dotnet build \"source/[[ product_name ]].slnx\"",
         "start": "dotnet run --project \"source/[[ sample_app_slug ]]/[[ sample_app_name ]].csproj\""
