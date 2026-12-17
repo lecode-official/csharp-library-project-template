@@ -102,6 +102,17 @@ _message_after_update: |-
   Copier never updates the files a project fills with its own content, such as README.md and the logo. When one of them changed in the
   template, it is listed below, so that it can be updated by hand.
 
+  When updating from a version before v1.3.0:
+
+  - .NET SDK: the version is an answer, so an update keeps it; raise it to 10.0.405 or 10.0.116 for the security fixes of .NET 10.0.16,
+    with "copier update --defaults --data dotnet_sdk_version=10.0.405".
+  - Betterleaks: "npm run lint" now scans for secrets with Betterleaks, which is not an npm package; every developer installs it, with
+    "brew install betterleaks" on macOS, "pip install betterleaks-cli" on Windows, or "pipx install betterleaks-cli" on Linux. If the
+    Linters workflow finds a secret in the history, revoke it, then add its fingerprint to .betterleaksignore.
+  - README.md: the "Developer Setup" and the "Linting" sections now name Betterleaks; copy both from a fresh render.
+  - GitHub labels: the GitHub setup now also deletes GitHub's new default label "accessibility"; a repository that was set up before
+    deletes it with "gh label delete accessibility --yes".
+
   When updating from a version before v1.2.0:
 
   - .NET SDK: the version is an answer, so an update keeps it; raise it to 10.0.404 or 10.0.115 for the security fixes of .NET 10.0.15,
@@ -334,14 +345,14 @@ target_framework:
 # bands named in the help, are raised whenever a new SDK is released (see docs/project-template/questions.md)
 dotnet_sdk_version:
   type: str
-  default: "[% if target_framework == 'net10.0' %]10.0.404[% endif %]"
+  default: "[% if target_framework == 'net10.0' %]10.0.405[% endif %]"
   help: >-
     The .NET SDK version pinned exactly in "global.json". The feature bands of .NET 10 that still receive servicing updates are 10.0.4xx (newest
-    tooling, currently 10.0.404) and 10.0.1xx (the original band, currently 10.0.115). Both carry the same runtime and the same security fixes. Any
+    tooling, currently 10.0.405) and 10.0.1xx (the original band, currently 10.0.116). Both carry the same runtime and the same security fixes. Any
     other released SDK version of the target framework's major version is accepted as well.
   validator: >-
     [% if not dotnet_sdk_version | regex_search('^[0-9]+\\.[0-9]+\\.[0-9]{3}$') %]The .NET SDK version must be a full release version, e.g.,
-    "10.0.404".[% elif not dotnet_sdk_version.startswith(target_framework[3:] ~ '.') %]The .NET SDK version must belong to the target framework, i.e.,
+    "10.0.405".[% elif not dotnet_sdk_version.startswith(target_framework[3:] ~ '.') %]The .NET SDK version must belong to the target framework, i.e.,
     start with "[[ target_framework[3:] ]].".[% endif %]
 
 license:

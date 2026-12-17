@@ -1,0 +1,38 @@
+# Installs Betterleaks, which "npm run lint" runs at the root and in every generated project, for the workflows of the template repository (see
+# docs/tooling/secret-scanning-betterleaks.md); Betterleaks is a single Go binary rather than an npm package, so it is downloaded from its GitHub
+# release instead of being installed by "npm ci"; it is not part of the template body, whose "Linters" workflow installs Betterleaks itself
+name: Install Betterleaks
+description: Downloads the pinned release of Betterleaks, verifies its checksum, and adds it to the path.
+
+# The version and the checksum are pinned here, in one place, for every workflow of the template repository that installs Betterleaks; they are
+# raised by hand, together with the body's pins in "template/.github/workflows/linters.yml", since Dependabot does not see them (see
+# docs/conventions/dependency-management.md); the checksum is the SHA-256 of the Linux x64 archive, as the release's checksums file lists it, and
+# pinning it means that a release asset that is replaced after the fact fails the installation instead of being run
+inputs:
+  version:
+    description: The version of Betterleaks to install, without the leading "v".
+    default: "2.0.3"
+  sha256:
+    description: The SHA-256 checksum of the Linux x64 archive of that version.
+    default: 08300905d9c526a19712779ba05084a734ed9fdcc633da72a8ec4a708a6ba2ac
+
+runs:
+  using: composite
+  steps:
+    # Downloads the archive into the runner's temporary directory rather than the working tree, so that no linter ever sees it, checks it against the
+    # pinned checksum before anything from it is run, and adds the directory of the extracted binary to the path of every later step
+    - name: Install Betterleaks
+      shell: bash
+      env:
+        BETTERLEAKS_VERSION: ${{ inputs.version }}
+        BETTERLEAKS_SHA256: ${{ inputs.sha256 }}
+      run: |
+        archive="betterleaks_${BETTERLEAKS_VERSION}_linux_x64.tar.gz"
+        directory="$RUNNER_TEMP/betterleaks"
+        mkdir -p "$directory"
+        curl --fail --silent --show-error --location --output "$directory/$archive" \
+          "https://github.com/betterleaks/betterleaks/releases/download/v${BETTERLEAKS_VERSION}/${archive}"
+        echo "$BETTERLEAKS_SHA256  $directory/$archive" | sha256sum --check --strict
+        tar --extract --gzip --file "$directory/$archive" --directory "$directory" betterleaks
+        echo "$directory" >> "$GITHUB_PATH"
+        "$directory/betterleaks" --version

@@ -114,6 +114,8 @@
     "words": [
         "ansi",
         "Anson",
+        "betterleaks",
+        "betterleaksignore",
         "choosealicense",
         "classpath",
         "cobertura",
@@ -147,6 +149,8 @@
         "nullable",
         "Nullable",
         "pasteable",
+        "pipx",
+        "prefilter",
         "properdocs",
         "pycache",
         "pymdownx",

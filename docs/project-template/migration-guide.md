@@ -13,6 +13,53 @@ Some steps apply to every update, whatever changed (see [rendering and updating]
 - **Read the changelog.** The [changelog](../../CHANGELOG.md) of every release in between lists what changed, from the point of view of a generated project.
 - **Update the files the project owns by hand.** Copier never updates the [files the template only creates](rendering-and-updating.md#files-the-template-only-creates), such as `README.md` and the logo. The sections below say when one of them changed, and how to carry the change over.
 
+## Migrate from v1.2.0 to v1.3.0
+
+### The .NET SDK 10.0.405
+
+The default SDK is now 10.0.405, and the newest patch of the 10.0.1xx band is 10.0.116. Both carry the security fixes of .NET 10.0.16. The pinned SDK is the answer to `dotnet_sdk_version`, so an update keeps the recorded version. Raise it with the update itself, which rewrites `global.json`:
+
+```shell
+copier update --defaults --data dotnet_sdk_version=10.0.405
+```
+
+A project on the 10.0.1xx band passes `10.0.116` instead. Install the new SDK before building (see the project's `docs/developer-manual/development-setup/installing-the-tools.md`).
+
+### Betterleaks
+
+`npm run lint` now runs a new script, `lint:betterleaks`, which scans the working tree for secrets, such as API keys, tokens, and passwords, with [Betterleaks](https://github.com/betterleaks/betterleaks), and the `Linters` workflow also scans every commit of the Git history. The update brings the script, the configuration in `.betterleaks.toml`, the empty ignore file `.betterleaksignore`, the workflow steps, and the project's new `docs/developer-manual/tooling/secret-scanning-betterleaks.md` along by itself, and the workflow installs Betterleaks on its own.
+
+Betterleaks is a single program rather than an npm package, so `npm install` does not install it, and every developer of the project installs it by hand, preferably in the version that `BETTERLEAKS_VERSION` in `.github/workflows/linters.yml` pins. Without it, `npm run lint` fails:
+
+```shell
+brew install betterleaks           # macOS
+pip install betterleaks-cli        # Windows
+pipx install betterleaks-cli       # Linux
+```
+
+Then scan the working tree and the history before the update is committed, since the workflow runs both. The second command is the one the workflow runs:
+
+```shell
+npm run lint:betterleaks
+betterleaks git . --config .betterleaks.toml --ignore-file .betterleaksignore --allow-signature betterleaks:allow --validate=false --analyze=false --redact
+```
+
+- **A finding in the working tree** is a secret in a file Git does not ignore. Move it out of the file, for example into an environment variable or the .NET user secrets. If the file is meant to stay on the machine, add it to `.gitignore`, and a matching path to the prefilter in `.betterleaks.toml`, which mirrors `.gitignore`.
+- **A finding in the history** is a secret that was committed, and it stays in the history even after it is deleted. Revoke it with the service that issued it, and replace it. Then run `betterleaks fingerprint`, paste the secret when it asks for it, and add the fingerprint it prints to `.betterleaksignore`, with a comment line saying why, so that the workflow passes.
+- **A false positive,** such as a test value that only looks like a key, gets a `betterleaks:allow` comment on its line, or a `.betterleaksignore` entry where the line cannot be changed.
+
+### Betterleaks in the Read Me
+
+`README.md` is only created by the template, so the update leaves it alone. Its "Developer Setup" section now names Betterleaks among the requirements, and its "Linting" section lists Betterleaks with its configuration file and the `npm run lint:betterleaks` script. Copy both sections from a fresh render.
+
+### The `accessibility` Label
+
+GitHub has added `accessibility` to the default labels of a new repository, and the script in the project's `docs/developer-manual/development-setup/setting-up-github.md`, which the update brings along, now deletes it with the other default labels. A repository that was set up with the script before keeps the label, if it was created after GitHub added it. Delete it by hand, which fails harmlessly if the repository does not have it:
+
+```shell
+gh label delete accessibility --yes
+```
+
 ## Migrate from v1.1.0 to v1.2.0
 
 ### The .NET SDK 10.0.404

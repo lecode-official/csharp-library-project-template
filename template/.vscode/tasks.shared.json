@@ -96,6 +96,52 @@
             },
         },
 
+        // Runs Betterleaks on the working tree, which reports every secret, such as an API key or a token, in a file that is not ignored by Git;
+        // Betterleaks prints each finding as a framed block of lines, which starts with the rule and, since the script redacts every secret, always
+        // continues with the same five lines: an empty one, the line number with the redacted line, the markers under the secret, an empty one,
+        // and the file; the problem matcher spans these six lines; Betterleaks is not an npm package, so it has to be installed separately
+        {
+            "label": "Scan for Secrets",
+            "type": "npm",
+            "script": "lint:betterleaks",
+            "problemMatcher": [
+                {
+                    "owner": "betterleaks",
+                    "fileLocation": ["relative", "${workspaceFolder}"],
+                    "severity": "error",
+                    "pattern": [
+                        {
+                            "regexp": "^┌─(\\S+?)──○$",
+                            "code": 1,
+                            "message": 1,
+                        },
+                        {
+                            "regexp": "^│\\s*$",
+                        },
+                        {
+                            "regexp": "^│\\s*(\\d+)\\s+│",
+                            "line": 1,
+                        },
+                        {
+                            "regexp": "^│\\s+│\\s*\\^+",
+                        },
+                        {
+                            "regexp": "^│\\s*$",
+                        },
+                        {
+                            "regexp": "^│\\s+path\\s+\\.+\\s+(.+)$",
+                            "file": 1,
+                        },
+                    ],
+                },
+            ],
+            "group": "test",
+            "icon": {
+                "id": "shield",
+                "color": "terminal.ansiCyan",
+            },
+        },
+
         // Runs the code formatter in check mode and every linter over the entire codebase
         {
             "label": "Lint",
@@ -126,6 +172,35 @@
                         "column": 3,
                         "message": 4,
                     },
+                },
+                {
+                    "owner": "betterleaks",
+                    "fileLocation": ["relative", "${workspaceFolder}"],
+                    "severity": "error",
+                    "pattern": [
+                        {
+                            "regexp": "^┌─(\\S+?)──○$",
+                            "code": 1,
+                            "message": 1,
+                        },
+                        {
+                            "regexp": "^│\\s*$",
+                        },
+                        {
+                            "regexp": "^│\\s*(\\d+)\\s+│",
+                            "line": 1,
+                        },
+                        {
+                            "regexp": "^│\\s+│\\s*\\^+",
+                        },
+                        {
+                            "regexp": "^│\\s*$",
+                        },
+                        {
+                            "regexp": "^│\\s+path\\s+\\.+\\s+(.+)$",
+                            "file": 1,
+                        },
+                    ],
                 },
             ],
             "group": {

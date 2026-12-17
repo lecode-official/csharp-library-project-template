@@ -25,7 +25,7 @@ The extension is effectively mandatory. Without it installed, no `settings.json`
 [`settings.shared.json`](../../../.vscode/settings.shared.json) is the shared layer. What it does, and why:
 
 - **A 150-character editor ruler**, matching dprint's `lineWidth` (see [line length](../conventions/line-length.md)), so the limit is visible while typing rather than discovered by the formatter.
-- **File associations**, mapping `.cspell.json`, `dprint.json`, `global.json`, `dotnet-tools.json`, and `.vscode/*.json` to JSONC, so that the comments in them are highlighted as comments rather than reported as syntax errors, and `.globalconfig` files to INI, so that the analyzer configuration is highlighted at all.
+- **File associations**, mapping `.cspell.json`, `dprint.json`, `global.json`, `dotnet-tools.json`, and `.vscode/*.json` to JSONC, so that the comments in them are highlighted as comments rather than reported as syntax errors, `.globalconfig` files to INI, so that the analyzer configuration is highlighted at all, and `.betterleaksignore` to the ignore file format of `.gitignore`, which it shares, so that its comments are highlighted.
 - **Explorer, watcher, and search exclusions**, hiding the `build/` directory and operating system clutter, so that the redirected `bin` and `obj` output never shows up in a search result.
 - **File nesting**, collapsing the configuration files under `.editorconfig` and `package.json`, the community files under `README.md`, and the generated editor files under their shared counterparts. Nesting matches file names regardless of their case and in every directory, so a documentation article is never named like a nested file. That is why the changelog article is [`changelog-entries.md`](../conventions/changelog-entries.md) rather than `changelog.md`, which would be nested under the `README.md` next to it.
 - **Branch protection** on `[[ default_branch ]]` and `[[ integration_branch ]]`, which stops a commit through the editor's own Git UI — not through the terminal (see [Git workflow](../conventions/git-workflow.md)).
@@ -37,11 +37,11 @@ The extension is effectively mandatory. Without it installed, no `settings.json`
 
 ## Tasks
 
-[`tasks.shared.json`](../../../.vscode/tasks.shared.json) mirrors the npm and `dotnet` commands as tasks: Install Dependencies, Format, Check Formatting, Lint Markdown, Lint Spelling, the combined Lint, Build, Test, and Run Sample App. The npm-backed tasks depend on Install Dependencies, so none of them can run against a stale or missing `node_modules`.
+[`tasks.shared.json`](../../../.vscode/tasks.shared.json) mirrors the npm and `dotnet` commands as tasks: Install Dependencies, Format, Check Formatting, Lint Markdown, Lint Spelling, Scan for Secrets, the combined Lint, Build, Test, and Run Sample App. The npm-backed tasks depend on Install Dependencies, so none of them can run against a stale or missing `node_modules`. Scan for Secrets is the exception, because Betterleaks is not an npm package and needs nothing from `node_modules`.
 
 Run a task by opening the command palette (<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), selecting "Tasks: Run Task", and picking the task. Lint is the default task of the `test` group and Build the default of the `build` group, so "Tasks: Run Test Task" and "Tasks: Run Build Task" run them directly.
 
-Every linter task carries a problem matcher, so findings land in the Problems panel instead of only in the terminal. The .NET tasks use the built-in `$msCompile` matcher. MarkdownLint and CSpell have no built-in matcher, so the tasks define custom patterns inline — and the aggregate Lint task repeats both, because a task only reports through the matchers it declares itself.
+Every linter task carries a problem matcher, so findings land in the Problems panel instead of only in the terminal. The .NET tasks use the built-in `$msCompile` matcher. MarkdownLint, CSpell, and Betterleaks have no built-in matcher, so the tasks define custom patterns inline — and the aggregate Lint task repeats all three, because a task only reports through the matchers it declares itself. Betterleaks prints each finding as a framed block of lines, so its matcher is a multiline pattern over the six lines that always start a block, since the script redacts every secret: the rule, an empty line, the line number, the markers under the secret, another empty line, and the file.
 
 ## Launch Configuration
 

@@ -1,0 +1,27 @@
+# The configuration of Betterleaks, which finds secrets in the template repository's own files and in the template body (see
+# docs/tooling/secret-scanning-betterleaks.md); Betterleaks never discovers it on its own, so every scan names it with "--config"
+
+# Skips the files Git ignores, because "betterleaks fs" scans every file of the working tree, ignored or not, and an ignored file, such as a personal
+# editor setting, may hold a secret that is meant to stay on the machine; the paths mirror ".gitignore", and change together with it; ".git/" is
+# skipped as well, because the history is scanned by "betterleaks git" instead; the paths of a filesystem scan start with "./", those of a history
+# scan do not, so a path that is anchored to the root allows both; this expression only adds to Betterleaks' default one, which already skips
+# "node_modules/" and the lock files
+prefilter = '''
+matchesAny(attributes["path"], [
+  `(?:^|/)\.git/`,
+  `(?:^|/)\.DS_Store$`,
+  `(?:^|/)Thumbs\.db$`,
+  `^(?:\./)?\.vscode/(?:settings|tasks)(?:\.local)?\.json$`,
+  `(?:^|/)\.idea(?:/|$)`,
+  `(?:^|/)node_modules/`,
+  `(?:^|/)TODO\.md$`,
+  `(?:^|/)__pycache__/`,
+  `(?:^|/)\.mypy_cache/`,
+  `(?:^|/)\.VSCodeCounter/`,
+  `\.log$`,
+])
+'''
+
+# Uses Betterleaks' default rules, which recognize the secrets of most services, and its default prefilter; the expression above only adds to them
+[extend]
+useDefault = true

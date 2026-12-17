@@ -54,7 +54,7 @@ jobs:
           - name: Default Answers
             product_name: Render Test
             license: LGPL-3.0-or-later
-            dotnet_sdk_version: 10.0.404
+            dotnet_sdk_version: 10.0.405
             build_documentation: true
 
           # A product name and a sample app name with spaces and a dot, which are the answers most likely to break a file name or a quoted command,
@@ -69,7 +69,7 @@ jobs:
             sample_app_slug: playground-app
             sample_app_namespace: RenderTest.Playground
             license: MIT
-            dotnet_sdk_version: 10.0.115
+            dotnet_sdk_version: 10.0.116
             build_documentation: true
 
           # One answer set per remaining license, with the default answers otherwise
@@ -105,7 +105,7 @@ jobs:
       SAMPLE_APP_SLUG: ${{ matrix.sample_app_slug }}
       SAMPLE_APP_NAMESPACE: ${{ matrix.sample_app_namespace }}
       PUBLISH_TO_NUGET: ${{ matrix.publish_to_nuget }}
-      DOTNET_SDK_VERSION: ${{ matrix.dotnet_sdk_version || '10.0.404' }}
+      DOTNET_SDK_VERSION: ${{ matrix.dotnet_sdk_version || '10.0.405' }}
       RENDER_DIRECTORY: ${{ github.workspace }}/../render
 
     steps:
@@ -179,7 +179,7 @@ jobs:
       # Installs Node.js and the .NET SDK in the versions the generated project pins in its ".nvmrc" and "global.json", which is what its own
       # continuous integration installs, too; the SDK differs between the answer sets
       - name: Set Up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: ${{ env.RENDER_DIRECTORY }}/.nvmrc
 
@@ -187,6 +187,12 @@ jobs:
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: ${{ env.RENDER_DIRECTORY }}/global.json
+
+      # Installs the pinned release of Betterleaks, which the generated project's "npm run lint" runs, but which is not an npm package, so
+      # "npm install" does not install it; the generated project's own "Linters" workflow installs the same version (see
+      # docs/tooling/secret-scanning-betterleaks.md)
+      - name: Install Betterleaks
+        uses: ./.github/actions/install-betterleaks
 
       # A freshly generated project has no "package-lock.json" yet, so it is installed with "npm install", which is what a consumer does first, too
       - name: Lint Generated Project
@@ -381,10 +387,10 @@ jobs:
           fi
           exit $status
 
-      # Installs Node.js and the .NET SDK in the versions the updated project pins, as in the render job
+      # Installs Node.js and the .NET SDK in the versions the updated project pins, and Betterleaks, as in the render job
       - name: Set Up Node.js
         if: ${{ !cancelled() && steps.update.outcome == 'success' }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: ${{ env.RENDER_DIRECTORY }}/.nvmrc
 
@@ -393,6 +399,10 @@ jobs:
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: ${{ env.RENDER_DIRECTORY }}/global.json
+
+      - name: Install Betterleaks
+        if: ${{ !cancelled() && steps.update.outcome == 'success' }}
+        uses: ./.github/actions/install-betterleaks
 
       # Lints, tests, and packs the updated project, and checks its release notes, as the render job does a freshly rendered one
       - name: Lint Updated Project

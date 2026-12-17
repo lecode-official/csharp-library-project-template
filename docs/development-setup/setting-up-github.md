@@ -40,7 +40,7 @@ EOF
 A new repository on GitHub starts with GitHub's default labels, such as `bug` and `enhancement`, which the labels above replace. Delete them, so that nobody picks one by mistake. `gh label delete` fails for a label that does not exist, which is harmless:
 
 ```shell
-for name in 'bug' 'documentation' 'duplicate' 'enhancement' 'good first issue' 'help wanted' 'invalid' 'question' 'wontfix'; do
+for name in 'accessibility' 'bug' 'documentation' 'duplicate' 'enhancement' 'good first issue' 'help wanted' 'invalid' 'question' 'wontfix'; do
     gh label delete "$name" --yes
 done
 ```

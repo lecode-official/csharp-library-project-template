@@ -27,6 +27,7 @@ body:
       options:
         - The template body, which is what a generated project contains
         - The template repository itself, such as copier.yml, the documentation, or the continuous integration
+        - Both the template body and the template repository itself
         - Not sure
     validations:
       required: true

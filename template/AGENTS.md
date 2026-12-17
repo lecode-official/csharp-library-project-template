@@ -45,7 +45,7 @@ Start from [docs/developer-manual/architecture.md](docs/developer-manual/archite
 - **Setting up a freshly generated project, or replacing the placeholder library and logo** → [docs/developer-manual/first-steps.md](docs/developer-manual/first-steps.md).
 - **Installing the SDK, Node.js, or the editor** → [docs/developer-manual/development-setup/installing-the-tools.md](docs/developer-manual/development-setup/installing-the-tools.md) and [setting up Visual Studio Code](docs/developer-manual/development-setup/setting-up-visual-studio-code.md).
 - **The labels, the repository settings, GitHub Pages, or the branch protection, and the scripts that set them up** → [docs/developer-manual/development-setup/setting-up-github.md](docs/developer-manual/development-setup/setting-up-github.md).
-- **Linting, formatting, spell checking, editor setup** → [docs/developer-manual/tooling/](docs/developer-manual/tooling/README.md).
+- **Linting, formatting, spell checking, secret scanning, editor setup** → [docs/developer-manual/tooling/](docs/developer-manual/tooling/README.md).
 - **An analyzer finding, or changing a rule's severity** → [docs/developer-manual/tooling/static-code-analysis.md](docs/developer-manual/tooling/static-code-analysis.md).
 - **The GitHub Actions workflows, a failing check, the release workflow and its script, or Dependabot** → [docs/developer-manual/tooling/continuous-integration.md](docs/developer-manual/tooling/continuous-integration.md).
 - **The Claude Code hooks that run after you edit a file** → [docs/developer-manual/tooling/claude-code-hooks.md](docs/developer-manual/tooling/claude-code-hooks.md).
