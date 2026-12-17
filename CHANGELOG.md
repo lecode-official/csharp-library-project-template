@@ -7,6 +7,7 @@ All notable changes to the C# library project template are documented here, newe
 *Release date to be determined.*
 
 - Added secret scanning with Betterleaks to the linters of the template repository and of the generated project. `npm run lint` now runs `lint:betterleaks`, which scans the working tree for API keys, tokens, passwords, and other secrets with Betterleaks' default rules, and skips the files Git ignores through a prefilter in the new `.betterleaks.toml`. False positives and revoked secrets go into the new `.betterleaksignore`. The `Linters` workflows install a pinned release of Betterleaks, verified against its SHA-256 checksum, and also scan every commit of the Git history. No scan ever validates a secret it finds with the service that issued it. Betterleaks is not an npm package, so every developer of an existing project installs it, with `brew install betterleaks` on macOS, `pip install betterleaks-cli` on Windows, or `pipx install betterleaks-cli` on Linux. The read me names Betterleaks among the linters, which an existing project copies from a fresh render.
+- Added GitHub's new default label `accessibility` to the labels that the script in the GitHub setup articles of the template repository and of the generated project deletes, so that a repository created since GitHub added it no longer keeps it next to the labels of the GitHub workflow. A project that was already set up with the script deletes it by hand, with `gh label delete accessibility --yes`.
 
 ## Release v1.2.0
 
