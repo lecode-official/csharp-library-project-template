@@ -108,6 +108,8 @@ _message_after_update: |-
     "brew install betterleaks" on macOS, "pip install betterleaks-cli" on Windows, or "pipx install betterleaks-cli" on Linux. If the
     Linters workflow finds a secret in the history, revoke it, then add its fingerprint to .betterleaksignore.
   - README.md: the "Developer Setup" and the "Linting" sections now name Betterleaks; copy both from a fresh render.
+  - GitHub labels: the GitHub setup now also deletes GitHub's new default label "accessibility"; a repository that was set up before
+    deletes it with "gh label delete accessibility --yes".
 
   When updating from a version before v1.2.0:
 

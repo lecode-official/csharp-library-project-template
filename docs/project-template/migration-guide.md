@@ -42,6 +42,14 @@ betterleaks git . --config .betterleaks.toml --ignore-file .betterleaksignore --
 
 `README.md` is only created by the template, so the update leaves it alone. Its "Developer Setup" section now names Betterleaks among the requirements, and its "Linting" section lists Betterleaks with its configuration file and the `npm run lint:betterleaks` script. Copy both sections from a fresh render.
 
+### The `accessibility` Label
+
+GitHub has added `accessibility` to the default labels of a new repository, and the script in the project's `docs/developer-manual/development-setup/setting-up-github.md`, which the update brings along, now deletes it with the other default labels. A repository that was set up with the script before keeps the label, if it was created after GitHub added it. Delete it by hand, which fails harmlessly if the repository does not have it:
+
+```shell
+gh label delete accessibility --yes
+```
+
 ## Migrate from v1.1.0 to v1.2.0
 
 ### The .NET SDK 10.0.404
