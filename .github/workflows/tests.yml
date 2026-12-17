@@ -54,7 +54,7 @@ jobs:
           - name: Default Answers
             product_name: Render Test
             license: LGPL-3.0-or-later
-            dotnet_sdk_version: 10.0.404
+            dotnet_sdk_version: 10.0.405
             build_documentation: true
 
           # A product name and a sample app name with spaces and a dot, which are the answers most likely to break a file name or a quoted command,
@@ -69,7 +69,7 @@ jobs:
             sample_app_slug: playground-app
             sample_app_namespace: RenderTest.Playground
             license: MIT
-            dotnet_sdk_version: 10.0.115
+            dotnet_sdk_version: 10.0.116
             build_documentation: true
 
           # One answer set per remaining license, with the default answers otherwise
@@ -105,7 +105,7 @@ jobs:
       SAMPLE_APP_SLUG: ${{ matrix.sample_app_slug }}
       SAMPLE_APP_NAMESPACE: ${{ matrix.sample_app_namespace }}
       PUBLISH_TO_NUGET: ${{ matrix.publish_to_nuget }}
-      DOTNET_SDK_VERSION: ${{ matrix.dotnet_sdk_version || '10.0.404' }}
+      DOTNET_SDK_VERSION: ${{ matrix.dotnet_sdk_version || '10.0.405' }}
       RENDER_DIRECTORY: ${{ github.workspace }}/../render
 
     steps:

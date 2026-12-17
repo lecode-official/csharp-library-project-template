@@ -11,7 +11,7 @@
     <ItemGroup>
         <PackageVersion Include="coverlet.MTP" Version="10.1.1" />
         <PackageVersion Include="SauceControl.InheritDoc" Version="2.0.2" />
-        <PackageVersion Include="xunit.v3" Version="4.0.3" />
+        <PackageVersion Include="xunit.v3" Version="4.0.4" />
     </ItemGroup>
 
     <!-- Static Code Analyzers -->
@@ -21,8 +21,8 @@
             dependency of anything that references a project or its package (see Static Code Analysis)
         -->
         <GlobalPackageReference Include="Nullable.Extended.Analyzer" Version="1.19.0" />
-        <GlobalPackageReference Include="Roslynator.Analyzers" Version="5.0.1" />
-        <GlobalPackageReference Include="Roslynator.Formatting.Analyzers" Version="5.0.1" />
+        <GlobalPackageReference Include="Roslynator.Analyzers" Version="5.1.0" />
+        <GlobalPackageReference Include="Roslynator.Formatting.Analyzers" Version="5.1.0" />
         <GlobalPackageReference Include="StyleCop.Analyzers" Version="1.3.180" />
     </ItemGroup>
 </Project>
