@@ -15,6 +15,16 @@ Some steps apply to every update, whatever changed (see [rendering and updating]
 
 ## Migrate from v1.2.0 to v1.3.0
 
+### The .NET SDK 10.0.405
+
+The default SDK is now 10.0.405, and the newest patch of the 10.0.1xx band is 10.0.116. Both carry the security fixes of .NET 10.0.16. The pinned SDK is the answer to `dotnet_sdk_version`, so an update keeps the recorded version. Raise it with the update itself, which rewrites `global.json`:
+
+```shell
+copier update --defaults --data dotnet_sdk_version=10.0.405
+```
+
+A project on the 10.0.1xx band passes `10.0.116` instead. Install the new SDK before building (see the project's `docs/developer-manual/development-setup/installing-the-tools.md`).
+
 ### Betterleaks
 
 `npm run lint` now runs a new script, `lint:betterleaks`, which scans the working tree for secrets, such as API keys, tokens, and passwords, with [Betterleaks](https://github.com/betterleaks/betterleaks), and the `Linters` workflow also scans every commit of the Git history. The update brings the script, the configuration in `.betterleaks.toml`, the empty ignore file `.betterleaksignore`, the workflow steps, and the project's new `docs/developer-manual/tooling/secret-scanning-betterleaks.md` along by itself, and the workflow installs Betterleaks on its own.
